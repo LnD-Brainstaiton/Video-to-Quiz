@@ -1,0 +1,25 @@
+version: '3.8' 
+
+services:
+  backend:
+    build: ./backend  
+    restart: always   
+    env_file:
+      - ./.env        
+    expose:
+      - "5000"       
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+ 
+  frontend:
+    build: ./frontend 
+    restart: always
+    ports:
+      - "80:80"       
+    depends_on:
+      - backend      
